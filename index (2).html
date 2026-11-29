@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lộ Trình Học Tập 12 Ngày - Toán 10 KNTT</title>
+<style>
+  :root {
+    --bg: #090d16;
+    --surface: rgba(17, 24, 39, 0.85);
+    --surface-2: rgba(30, 41, 59, 0.72);
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+    --accent: #06b6d4;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body {
+    background: radial-gradient(circle at 15% 10%, #1e1b4b 0%, var(--bg) 50%),
+                radial-gradient(circle at 85% 90%, #083344 0%, var(--bg) 50%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px;
+    line-height: 1.5;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 16px 20px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 16px;
+  }
+  header h1 { font-size: 1.25rem; color: #818cf8; }
+  header p { font-size: 0.82rem; color: var(--muted); }
+
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: rgba(255,255,255,0.07);
+    color: var(--text); padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+    transition: 0.2s;
+  }
+  button:hover { background: rgba(255,255,255,0.15); }
+  button.primary { background: var(--primary); border-color: var(--primary); }
+  button.primary:hover { background: #4f46e5; }
+  button.success { background: var(--success); border-color: var(--success); color: #052e16; }
+  button.warning { background: var(--warning); border-color: var(--warning); color: #451a03; }
+  button.danger { color: #fca5a5; border-color: rgba(239,68,68,0.4); }
+
+  .tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 4px; }
+  .tab-btn {
+    padding: 10px 16px; border-radius: 12px; background: var(--surface);
+    border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: rgba(99,102,241,0.28);
+    border-color: var(--primary); color: #fff;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
+  }
+  .card h3 { font-size: 1rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-val { font-size: 1.65rem; font-weight: 700; margin: 4px 0; }
+  .stat-sub { font-size: 0.8rem; color: var(--muted); }
+
+  .badge {
+    font-size: 0.74rem; padding: 3px 9px; border-radius: 999px;
+    background: rgba(99,102,241,0.25); color: #a5b4fc; font-weight: 600;
+  }
+  .badge.ok { background: rgba(16,185,129,0.25); color: #6ee7b7; }
+  .badge.warn { background: rgba(245,158,11,0.25); color: #fcd34d; }
+
+  .water-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+  .cup {
+    padding: 12px 8px; border-radius: 12px; text-align: center; cursor: pointer;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border); transition: 0.2s;
+  }
+  .cup.filled { background: rgba(6,182,212,0.25); border-color: var(--accent); color: #67e8f9; }
+
+  .day-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+  .day-pill {
+    padding: 6px 12px; border-radius: 9px; font-size: 0.82rem;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border); cursor: pointer;
+  }
+  .day-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .day-pill.completed { border-color: var(--success); color: #6ee7b7; }
+
+  .timer-box {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px;
+  }
+  .timer-clock { font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; color: #38bdf8; }
+
+  .exam-box {
+    display: none; margin-top: 16px; padding: 18px;
+    background: rgba(15, 23, 42, 0.95); border: 1px solid var(--accent); border-radius: 14px;
+  }
+  .exam-box.show { display: block; }
+  .q-item {
+    padding: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 10px;
+  }
+  .q-title { font-weight: 600; margin-bottom: 8px; font-size: 0.92rem; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px; }
+  .opt-label {
+    display: flex; align-items: center; gap: 8px; padding: 7px 10px;
+    background: rgba(255,255,255,0.04); border-radius: 8px; cursor: pointer; font-size: 0.86rem;
+  }
+  .opt-label:hover { background: rgba(255,255,255,0.09); }
+  .tf-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-bottom: 1px solid var(--border); font-size: 0.86rem; gap: 10px; }
+  textarea {
+    width: 100%; min-height: 75px; background: rgba(2, 6, 23, 0.85);
+    border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 10px; font-size: 0.88rem; margin-top: 6px;
+  }
+
+  .vocab-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 8px; gap: 10px;
+  }
+  .vocab-item.done { opacity: 0.55; text-decoration: line-through; }
+
+  .progress-bar { height: 10px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.3s; }
+
+  .toast {
+    position: fixed; bottom: 18px; right: 18px; background: #1e293b; border: 1px solid var(--accent);
+    padding: 11px 16px; border-radius: 12px; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 99;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Lộ Trình Học Tập & Thói Quen 12 Ngày</h1>
+      <p id="headerDate">Toán 10 KNTT (4 Chương) • Lý • Hóa • Tiếng Anh • 8 Ly Nước</p>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button onclick="resetToday()">Làm mới ngày hiện tại</button>
+      <button class="danger" onclick="resetAll()">Đặt lại 12 ngày</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('overview', this)">1. Tổng quan</button>
+    <button class="tab-btn" onclick="switchTab('tasks', this)">2. Công việc & Toán 10</button>
+    <button class="tab-btn" onclick="switchTab('science', this)">3. Lý & Hóa (30p)</button>
+    <button class="tab-btn" onclick="switchTab('english', this)">4. Tiếng Anh (20 từ + 1 NP)</button>
+  </nav>
+
+  <!-- MỤC 1: TỔNG QUAN -->
+  <section id="overview" class="section active">
+    <div class="grid-4">
+      <div class="card">
+        <div class="stat-label">Lộ trình Toán 10 KNTT</div>
+        <div class="stat-val" id="ovDay">Ngày 1/12</div>
+        <div class="stat-sub" id="ovChapter">Chương 1: Mệnh đề và Tập hợp</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Uống nước hôm nay</div>
+        <div class="stat-val" id="ovWater" style="color:#22d3ee">0/8 ly</div>
+        <div class="stat-sub">Mục tiêu 2.0 lít/ngày</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Thời gian bấm giờ</div>
+        <div class="stat-val" id="ovStudy" style="color:#a5b4fc">0/100 phút</div>
+        <div class="stat-sub">Toán 40p • Lý 30p • Hóa 30p</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Tiếng Anh trong ngày</div>
+        <div class="stat-val" id="ovEng" style="color:#34d399">0/20 từ</div>
+        <div class="stat-sub" id="ovGram">Ngữ pháp: Chưa xong</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>
+        <span>Tiến độ hoàn thành ngày <span id="ovDayTitle">1</span></span>
+        <span class="badge" id="ovPercentBadge">0%</span>
+      </h3>
+      <div class="progress-bar"><div class="progress-fill" id="ovProgressFill" style="width:0%"></div></div>
+      <div style="margin-top:16px; display:grid; gap:10px;" id="ovChecklist"></div>
+    </div>
+  </section>
+
+  <!-- MỤC 2: CÔNG VIỆC (UỐNG NƯỚC + TOÁN 10 KNTT 12 NGÀY + ĐỀ 3 PHẦN 30 PHÚT) -->
+  <section id="tasks" class="section">
+    <div class="card">
+      <h3>
+        <span>Công việc 1: Uống đủ 8 ly nước / ngày</span>
+        <span class="badge ok" id="waterBadge">0 / 8 ly</span>
+      </h3>
+      <div class="water-grid" id="waterGrid"></div>
+    </div>
+
+    <div class="card">
+      <h3>
+        <span>Công việc 2: Học 4 Chương Toán 10 (Kết Nối Tri Thức) trong 12 ngày</span>
+        <span class="badge" id="mathDayBadge">Ngày 1 / 12</span>
+      </h3>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">Chọn ngày để đổi bài học tương ứng (mỗi chương học trong 3 ngày):</p>
+      <div class="day-pills" id="dayPills"></div>
+
+      <div style="padding:14px; background:rgba(99,102,241,0.14); border:1px solid rgba(99,102,241,0.35); border-radius:12px; margin-bottom:14px;">
+        <div style="font-size:0.8rem; color:#a5b4fc; font-weight:600;" id="lessonChapterLabel">CHƯƠNG I</div>
+        <div style="font-size:1.1rem; font-weight:700; margin:4px 0;" id="lessonTitleLabel">Bài 1: Mệnh đề</div>
+        <div style="font-size:0.86rem; color:#cbd5e1;" id="lessonFocusLabel">Trọng tâm: Mệnh đề chứa biến, phủ định, kéo theo, tương đương.</div>
+      </div>
+
+      <div class="timer-box">
+        <div>
+          <div style="font-weight:700;">Bấm giờ học lý thuyết Toán (40 phút)</div>
+          <div style="font-size:0.82rem; color:var(--muted);">Học xong 40 phút sẽ tự động mở Đề luyện tập 30 phút</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div class="timer-clock" id="mathClock">40:00</div>
+          <button class="primary" id="mathStartBtn" onclick="toggleTimer('math')">Bắt đầu 40p</button>
+          <button onclick="resetTimer('math')">Đặt lại</button>
+          <button class="warning" onclick="finishMathEarly()">Học xong -&gt; Mở đề</button>
+        </div>
+      </div>
+
+      <div class="exam-box" id="mathExamBox">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--border); margin-bottom:14px;">
+          <div>
+            <h3 style="margin:0; color:#22d3ee;">Đề Luyện Tập Toán 10 KNTT (30 Phút)</h3>
+            <p style="font-size:0.82rem; color:var(--muted);">Phần I: 16 câu Trắc nghiệm • Phần II: 2 câu Đúng/Sai (a,b,c,d) • Phần III: 3 bài Tự luận</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:0.82rem; color:var(--muted);">Thời gian làm bài:</span>
+            <div class="timer-clock" style="color:#f59e0b;" id="examClock">30:00</div>
+            <button class="success" onclick="submitMathExam()">Nộp bài &amp; Chấm điểm</button>
+          </div>
+        </div>
+
+        <div id="examResultBanner" style="display:none; padding:12px; border-radius:10px; background:rgba(16,185,129,0.2); border:1px solid var(--success); margin-bottom:14px;"></div>
+
+        <h4 style="color:#a5b4fc; margin:12px 0 8px;">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (16 câu)</h4>
+        <div id="part1Container"></div>
+
+        <h4 style="color:#a5b4fc; margin:16px 0 8px;">PHẦN II. Trắc nghiệm Đúng / Sai (2 câu - mỗi câu gồm ý a, b, c, d)</h4>
+        <div id="part2Container"></div>
+
+        <h4 style="color:#a5b4fc; margin:16px 0 8px;">PHẦN III. Tự luận (3 bài)</h4>
+        <div id="part3Container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MỤC 3: HỌC LÝ 30P & HÓA 30P -->
+  <section id="science" class="section">
+    <div class="grid-2">
+      <div class="card">
+        <h3>
+          <span>Vật Lý 10 (30 phút bấm giờ)</span>
+          <span class="badge" id="physBadge">Chưa hoàn thành</span>
+        </h3>
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:14px;">Tập trung ôn lý thuyết, công thức động học/động lực học và giải bài tập vận dụng.</p>
+        <div class="timer-box">
+          <div class="timer-clock" id="physClock">30:00</div>
+          <div style="display:flex; gap:8px;">
+            <button class="primary" id="physStartBtn" onclick="toggleTimer('phys')">Bắt đầu</button>
+            <button onclick="resetTimer('phys')">Đặt lại</button>
+            <button class="success" onclick="markSubjectDone('phys')">Xong 30p</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>
+          <span>Hóa Học 10 (30 phút bấm giờ)</span>
+          <span class="badge" id="chemBadge">Chưa hoàn thành</span>
+        </h3>
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:14px;">Ôn cấu tạo nguyên tử, bảng tuần hoàn, liên kết hóa học và cân bằng phản ứng oxi hóa - khử.</p>
+        <div class="timer-box">
+          <div class="timer-clock" id="chemClock">30:00</div>
+          <div style="display:flex; gap:8px;">
+            <button class="primary" id="chemStartBtn" onclick="toggleTimer('chem')">Bắt đầu</button>
+            <button onclick="resetTimer('chem')">Đặt lại</button>
+            <button class="success" onclick="markSubjectDone('chem')">Xong 30p</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MỤC 4: TIẾNG ANH 20 TỪ + 1 NGỮ PHÁP -->
+  <section id="english" class="section">
+    <div class="card">
+      <h3>
+        <span>Ngữ pháp trọng tâm hôm nay (1 chủ điểm)</span>
+        <button class="success" id="grammarDoneBtn" onclick="toggleGrammarDone()">Đánh dấu đã học</button>
+      </h3>
+      <div id="grammarBox" style="padding:14px; background:rgba(6,182,212,0.12); border:1px solid rgba(6,182,212,0.3); border-radius:12px;"></div>
+    </div>
+
+    <div class="card">
+      <h3>
+        <span>20 Từ vựng Tiếng Anh trong ngày</span>
+        <span class="badge ok" id="vocabCountBadge">0 / 20 từ</span>
+      </h3>
+      <div id="vocabList"></div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast">Đã lưu!</div>
+
+<script>
+const MATH_12_DAYS = [
+  {
+    day: 1, chapter: "Chương I: Mệnh đề và Tập hợp",
+    lesson: "Bài 1: Mệnh đề",
+    focus: "Mệnh đề toán học, mệnh đề chứa biến, phủ định, kéo theo P => Q, đảo và tương đương.",
+    mcq: [
+      { q: "Câu nào sau đây là một mệnh đề?", opts: ["Hôm nay trời đẹp quá!", "2 + 3 = 5", "Bạn học lớp mấy?", "x + 1 > 0"], a: 1 },
+      { q: "Phủ định của mệnh đề 'Với mọi x thuộc R, x^2 >= 0' là:", opts: ["Tồn tại x thuộc R, x^2 < 0", "Với mọi x thuộc R, x^2 < 0", "Tồn tại x thuộc R, x^2 <= 0", "Với mọi x thuộc R, x^2 != 0"], a: 0 },
+      { q: "Cho mệnh đề P: '15 chia hết cho 3'. Mệnh đề phủ định của P là:", opts: ["15 chia hết cho 5", "15 không chia hết cho 3", "3 chia hết cho 15", "15 là số lẻ"], a: 1 },
+      { q: "Mệnh đề chứa biến P(x): 'x^2 - 4 = 0' đúng với giá trị x nào?", opts: ["x = 1", "x = -2", "x = 0", "x = 4"], a: 1 },
+      { q: "Mệnh đề P => Q chỉ sai khi nào?", opts: ["P đúng, Q đúng", "P sai, Q đúng", "P đúng, Q sai", "P sai, Q sai"], a: 2 },
+      { q: "Phủ định của mệnh đề 'Tồn tại n thuộc N, 2n + 1 = 0' là:", opts: ["Với mọi n thuộc N, 2n + 1 != 0", "Tồn tại n thuộc N, 2n + 1 != 0", "Với mọi n thuộc N, 2n + 1 > 0", "Với mọi n thuộc N, 2n + 1 = 0"], a: 0 },
+      { q: "Trong các mệnh đề sau, mệnh đề nào đúng?", opts: ["pi < 3", "căn(4) = -2", "5 > 3", "2 là số lẻ"], a: 2 },
+      { q: "Mệnh đề đảo của 'Nếu a = b thì a^2 = b^2' là:", opts: ["Nếu a != b thì a^2 != b^2", "Nếu a^2 = b^2 thì a = b", "Nếu a^2 != b^2 thì a != b", "a = b khi và chỉ khi a^2 = b^2"], a: 1 },
+      { q: "Kí hiệu '∃' đọc là gì?", opts: ["Với mọi", "Tồn tại", "Thuộc", "Tập rỗng"], a: 1 },
+      { q: "Mệnh đề 'Với mọi x thuộc R, x^2 + 1 > 0' có giá trị chân lí là:", opts: ["Đúng", "Sai", "Không xác định", "Vừa đúng vừa sai"], a: 0 },
+      { q: "Với n = 3, mệnh đề P(n): 'n^2 + 1 chia hết cho 5' là:", opts: ["Đúng", "Sai", "Không phải mệnh đề", "Vô nghĩa"], a: 0 },
+      { q: "Phủ định của 'x > 2' là:", opts: ["x < 2", "x <= 2", "x = 2", "x >= 2"], a: 1 },
+      { q: "Mệnh đề nào sau đây là mệnh đề tương đương?", opts: ["Tam giác đều <=> Tam giác có 3 cạnh bằng nhau", "x = 2 => x^2 = 4", "n chia hết cho 4 => n chia hết cho 2", "Trời mưa => Đường ướt"], a: 0 },
+      { q: "Cho P: '2 < 3' và Q: '4 > 5'. Mệnh đề P => Q là:", opts: ["Đúng", "Sai", "Không xét được", "Tương đương"], a: 1 },
+      { q: "Tìm x nguyên để P(x): '2x - 6 = 0' là mệnh đề đúng:", opts: ["x = 2", "x = 3", "x = -3", "x = 6"], a: 1 },
+      { q: "Số nào sau đây làm cho mệnh đề 'n là số nguyên tố' đúng?", opts: ["4", "9", "11", "15"], a: 2 }
+    ],
+    tf: [
+      {
+        title: "Câu 1. Xét các mệnh đề sau về số thực x:",
+        subs: [
+          { text: "a) P: 'Với mọi x thuộc R, (x - 1)^2 >= 0' là mệnh đề đúng.", ans: true },
+          { text: "b) Phủ định của P là 'Tồn tại x thuộc R, (x - 1)^2 <= 0'.", ans: false },
+          { text: "c) Q: 'Tồn tại x hữu tỉ, x^2 = 2' là mệnh đề đúng.", ans: false },
+          { text: "d) Với x = 2 thì mệnh đề R(x): 'x^2 - 3x + 2 = 0' đúng.", ans: true }
+        ]
+      },
+      {
+        title: "Câu 2. Cho tam giác ABC, xét các mệnh đề kéo theo:",
+        subs: [
+          { text: "a) 'Tam giác ABC đều => Tam giác ABC cân' là mệnh đề đúng.", ans: true },
+          { text: "b) Mệnh đề đảo của câu a) luôn đúng.", ans: false },
+          { text: "c) 'Tam giác ABC vuông tại A <=> AB^2 + AC^2 = BC^2' là mệnh đề đúng.", ans: true },
+          { text: "d) Tổng ba góc trong tam giác ABC bằng 360 độ là mệnh đề đúng.", ans: false }
+        ]
+      }
+    ],
+    essay: [
+      "Bài 1: Phát biểu mệnh đề phủ định của các mệnh đề sau và xét tính đúng sai: a) P: 'Với mọi x thuộc R, x^2 + 2x + 2 > 0'; b) Q: 'Tồn tại n thuộc N, n^2 = n'.",
+      "Bài 2: Phát biểu mệnh đề P => Q và mệnh đề đảo Q => P với P: 'Tứ giác ABCD là hình vuông' và Q: 'Tứ giác ABCD là hình chữ nhật'. Xét tính đúng sai.",
+      "Bài 3: Tìm tất cả giá trị nguyên của x sao cho mệnh đề chứa biến P(x): 'x^2 - 5x + 6 = 0' trở thành mệnh đề đúng."
+    ]
+  },
+  {
+    day: 2, chapter: "Chương I: Mệnh đề và Tập hợp",
+    lesson: "Bài 2: Tập hợp và các phép toán trên tập hợp (Phần 1)",
+    focus: "Cách xác định tập hợp, tập rỗng, tập con, hai tập hợp bằng nhau.",
+    mcq: Array.from({length: 16}, (_, i) => ({
+      q: "Câu " + (i+1) + " (Tập hợp): Cho A = {1; 2; 3; 4}. Số tập con gồm 2 phần tử của A là bao nhiêu (câu #" + (i+1) + ")?",
+      opts: ["4", "6", "8", "16"], a: 1
+    })),
+    tf: [
+      { title: "Câu 1. Cho tập hợp A = {x thuộc N | x < 5}:", subs: [
+        { text: "a) Liệt kê phần tử: A = {0; 1; 2; 3; 4}.", ans: true },
+        { text: "b) Tập A có 4 phần tử.", ans: false },
+        { text: "c) Tập rỗng là tập con của A.", ans: true },
+        { text: "d) Số tập con của A là 32.", ans: true }
+      ]},
+      { title: "Câu 2. Cho B = {x thuộc R | x^2 - 1 = 0} và C = {-1; 1}:", subs: [
+        { text: "a) B = C.", ans: true },
+        { text: "b) 0 thuộc B.", ans: false },
+        { text: "c) {1} là tập con của C.", ans: true },
+        { text: "d) Tập B có 3 tập con.", ans: false }
+      ]}
+    ],
+    essay: [
+      "Bài 1: Viết tập hợp A = {x thuộc Z | -2 <= x < 4} bằng cách liệt kê các phần tử.",
+      "Bài 2: Liệt kê tất cả các tập con của tập hợp M = {a; b; c}.",
+      "Bài 3: Tìm m để tập hợp A = {1; m} bằng tập hợp B = {1; m^2 - 2}."
+    ]
+  },
+  {
+    day: 3, chapter: "Chương I: Mệnh đề và Tập hợp",
+    lesson: "Bài 2: Các phép toán trên tập hợp (Giao, Hợp, Hiệu, Phần bù)",
+    focus: "Giao, hợp, hiệu, phần bù và biểu diễn trên trục số (khoảng, đoạn, nửa khoảng).",
+    mcq: Array.from({length: 16}, (_, i) => ({
+      q: "Câu " + (i+1) + " (Phép toán tập hợp): Cho A = (-2; 3] và B = [1; 5). Tìm giao của A và B (câu #" + (i+1) + "):",
+      opts: ["[1; 3]", "(-2; 5)", "(-2; 1)", "(3; 5)"], a: 0
+    })),
+    tf: [
+      { title: "Câu 1. Cho hai tập hợp A = [-1; 4) và B = (2; 6]:", subs: [
+        { text: "a) Giao của A và B là (2; 4).", ans: true },
+        { text: "b) Hợp của A và B là [-1; 6].", ans: true },
+        { text: "c) Hiệu A \\ B là [-1; 2).", ans: false },
+        { text: "d) Phần bù của A trong R là (-vô cực; -1) hợp [4; +vô cực).", ans: true }
+      ]},
+      { title: "Câu 2. Lớp 10A có 40 học sinh, 25 bạn thích Toán, 20 bạn thích Lý, 10 bạn thích cả hai:", subs: [
+        { text: "a) Số bạn thích ít nhất một trong hai môn là 35.", ans: true },
+        { text: "b) Số bạn chỉ thích Toán là 25.", ans: false },
+        { text: "c) Số bạn không thích môn nào trong hai môn là 5.", ans: true },
+        { text: "d) Số bạn chỉ thích Lý là 10.", ans: true }
+      ]}
+    ],
+    essay: [
+      "Bài 1: Cho A = (-vô cực; 3] và B = (-1; 5). Xác định giao, hợp, hiệu A \\ B và biểu diễn trên trục số.",
+      "Bài 2: Cho E = {1; 2; 3; 4; 5; 6; 7} và A = {2; 4; 6}. Tìm phần bù của A trong E.",
+      "Bài 3: Tìm m để hai khoảng A = (m; m + 2) và B = (1; 4) có giao khác rỗng."
+    ]
+  },
+  {
+    day: 4, chapter: "Chương II: Bất phương trình và Hệ BPT bậc nhất hai ẩn",
+    lesson: "Bài 3: Bất phương trình bậc nhất hai ẩn",
+    focus: "Dạng ax + by <= c, nghiệm và biểu diễn miền nghiệm trên mặt phẳng tọa độ Oxy.",
+    mcq: Array.from({length: 16}, (_, i) => ({
+      q: "Câu " + (i+1) + " (BPT bậc nhất 2 ẩn): Cặp số (x; y) nào là nghiệm của BPT 2x - y > 1 (câu #" + (i+1) + ")?",
+      opts: ["(0; 0)", "(1; 2)", "(2; 1)", "(-1; 0)"], a: 2
+    })),
+    tf: [
+      { title: "Câu 1. Cho bất phương trình x + 2y - 4 <= 0:", subs: [
+        { text: "a) Điểm O(0; 0) thuộc miền nghiệm của bất phương trình.", ans: true },
+        { text: "b) Điểm A(2; 2) thuộc miền nghiệm của bất phương trình.", ans: false },
+        { text: "c) Đường thẳng x + 2y - 4 = 0 là bờ của miền nghiệm.", ans: true },
+        { text: "d) Miền nghiệm không kể đường thẳng bờ.", ans: false }
+      ]},
+      { title: "Câu 2. Xét bất phương trình 3x - y > 3:", subs: [
+        { text: "a) Đây là bất phương trình bậc nhất hai ẩn.", ans: true },
+        { text: "b) Cặp (1; 0) là một nghiệm của BPT.", ans: false },
+        { text: "c) Cặp (2; 1) là một nghiệm của BPT.", ans: true },
+        { text: "d) Miền nghiệm là nửa mặt phẳng chứa gốc tọa độ O.", ans: false }
+      ]}
+    ],
+    essay: [
+      "Bài 1: Biểu diễn miền nghiệm của bất phương trình 2x + y <= 4 trên mặt phẳng tọa độ Oxy.",
+      "Bài 2: Tìm tham số m để cặp số (1; -2) là nghiệm của bất phương trình mx + 3y > 2.",
+      "Bài 3: Một bạn dùng 100.000đ mua bút (5.000đ/cây) và vở (10.000đ/quyển). Lập BPT biểu thị số bút x và vở y mua được."
+    ]
+  },
+  {
+    day: 5, chapter: "Chương II: Bất phương trình và Hệ BPT bậc nhất hai ẩn",
+    lesson: "Bài 4: Hệ bất phương trình bậc nhất hai ẩn (Phần 1)",
+    focus: "Xác định miền nghiệm đa giác của hệ BPT bậc nhất hai ẩn.",
+    mcq: Array.from({length: 16}, (_, i) => ({
+      q: "Câu " + (i+1) + " (Hệ BPT 2 ẩn): Điểm nào thuộc miền nghiệm của hệ {x >= 0; y >= 0; x + y <= 3} (câu #" + (i+1) + ")?",
+      opts: ["(1; 1)", "(2; 2)", "(-1; 1)", "(3; 1)"], a: 0
+    })),
+    tf: [
+      { title: "Câu 1. Cho hệ BPT: x >= 0, y >= 0, x + y <= 2:", subs: [
+        { text: "a) Miền nghiệm là một miền tam giác.", ans: true },
+        { text: "b) Các đỉnh của miền nghiệm là (0;0), (2;0), (0;2).", ans: true },
+        { text: "c) Điểm (1; 2) thuộc miền nghiệm.", ans: false },
+        { text: "d) Diện tích miền nghiệm bằng 2.", ans: true }
+      ]},
+      { title: "Câu 2. Xét hệ BPT {x - y <= 1; x + 2y <= 4}:", subs: [
+        { text: "a) Gốc tọa độ O(0;0) là nghiệm của hệ.", ans: true },
+        { text: "b) Điểm (3; 0) là nghiệm của hệ.", ans: false },
+        { text: "c) Giao điểm hai đường bờ là (2; 1).", ans: true },
+        { text: "d) Cặp (0; 2) là nghiệm của hệ.", ans: true }
+      ]}
+    ],
+    essay: [
+      "Bài 1: Biểu diễn miền nghiệm của hệ BPT: x >= 0; y >= 0; x + 2y <= 4 trên mặt phẳng Oxy.",
+      "Bài 2: Tìm tọa độ các đỉnh của miền nghiệm hệ BPT: x >= 1; y >= 0; x + y <= 4.",
+      "Bài 3: Kiểm tra xem điểm M(1; 2) có thuộc miền nghiệm của hệ {2x - y < 1; x + y >= 3} hay không."
+    ]
+  },
+  {
+    day: 6, chapter: "Chương II: Bất phương trình và Hệ BPT bậc nhất hai ẩn",
+    lesson: "Bài 4: Ứng dụng Hệ BPT bậc nhất hai ẩn vào bài toán tối ưu",
+    focus: "Tìm GTLN, GTNN của biểu thức F(x; y) = ax + by trên miền đa giác nghiệm.",
+    mcq: Array.from({length: 16}, (_, i) => ({
+      q: "Câu " + (i+1) + " (Bài toán tối ưu): GTLN của F = 2x + 3y trên miền tam giác đỉnh (0;0), (2;0), (0;2) là (câu #" + (i+1) + "):",
+      opts: ["4", "6", "5", "0"], a: 1
+    })),
+    tf: [
+      { title: "Câu 1. Cho biểu thức F(x; y) = 3x + 2y trên miền tứ giác đỉnh O(0;0), A(3;0), B(2;2), C(0;3):", subs: [
+        { text: "a) F(0; 0) = 0 là giá trị nhỏ nhất.", ans: true },
+        { text: "b) F(2; 2) = 10 là giá trị lớn nhất.", ans: true },
+        { text: "c) F(3; 0) = 9.", ans: true },
+        { text: "d) F(0; 3) = 8.", ans: false }
+      ]},
+      { title: "Câu 2. Về phương pháp giải bài toán quy hoạch tuyến tính 2 ẩn:", subs: [
+        { text: "a) GTLN/GTNN đạt được tại một trong các đỉnh của đa giác miền nghiệm.", ans: true },
+        { text: "b) Chỉ cần thay tọa độ tâm đa giác để tìm GTLN.", ans: false },
+        { text: "c) Miền nghiệm phải là miền đa giác lồi.", ans: true },
+        { text: "d) Có thể dùng máy tính cầm tay để tính giá trị F tại các đỉnh.", ans: true }
+      ]}
+    ],
+    essay: [
+      "Bài 1: Tìm giá trị lớn nhất và nhỏ nhất của F(x; y) = 4x + 3y với (x; y) thỏa mãn: x >= 0; y >= 0; x + y <= 4; 2x + y <= 6.",
+      "Bài 2: Một xưởng sản xuất 2 loại sản phẩm A và B với giới hạn nguyên liệu và giờ công. Lập hệ BPT và hàm lợi nhuận.",
+      "Bài 3: Giải bài toán tối ưu lợi nhuận cho xưởng sản xuất ở Bài 2."
+    ]
+  },
+  {
+    day: 7, chapter: "Chương III: Hệ thức lượng trong tam giác",
+    lesson: "Bài 5: Giá trị lượng giác của một góc từ 0 độ đến 180 độ",
+    focus: "Định nghĩa sin, cos, tan, cot; quan hệ hai góc bù nhau.",
+    mcq: Array.from({length: 16}, (_, i) => ({
+      q: "Câu " + (i+1) + " (Lượng giác): Giá trị của cos 120 độ bằng bao nhiêu (câu #" + (i+1) + ")?",
+      opts: ["1/2", "-1/2", "căn(3)/2", "-căn(3)/2"], a: 1
+    })),
+    tf: [
+      { title: "Câu 1. Với góc a thỏa mãn 90 độ < a < 180 độ:", subs: [
+        { text: "a) sin a > 0.", ans: true },
+        { text: "b) cos a > 0.", ans: false },
+        { text: "c) tan a < 0.", ans: true },
+        { text: "d) sin^2(a) + cos^2(a) = 1.", ans: true }
+      ]},
+      { title: "Câu 2. Xét các đẳng thức lượng giác cơ bản:", subs: [
+        { text: "a) sin 150 độ = sin 30 độ = 1/2.", ans: true },
+        { text: "b) cos 135 độ = căn(2)/2.", ans: false },
+        { text: "c) tan 45 độ + cot 45 độ = 2.", ans: true },
+        { text: "d) 1 + tan^2(a) = 1/cos^2(a) (a != 90 độ).", ans: true }
+      ]}
+    ],
+    essay: [
+      "Bài 1: Cho sin a = 3/5 với 90 độ < a < 180 độ. Tính cos a, tan a và cot a.",
+      "Bài 2: Rút gọn biểu thức A = sin 120 độ + cos 150 độ - tan 135 độ.",
+      "Bài 3: Chứng minh đẳng thức sin^4(a) - cos^4(a) = 1 - 2cos^2(a)."
+    ]
+  },
+  {
+    day: 8, chapter: "Chương III: Hệ thức lượng trong tam giác",
+    lesson: "Bài 6: Hệ thức lượng trong tam giác (Định lí Côsin & Định lí Sin)",
+    focus: "a^2 = b^2 + c^2 - 2bc.cosA; a/sinA = b/sinB = c/sinC = 2R.",
+    mcq: Array.from({length: 16}, (_, i) => ({
+      q: "Câu " + (i+1) + " (Định lí Côsin/Sin): Cho tam giác ABC có b = 3, c = 4, góc A = 60 độ. Độ dài cạnh a bằng (câu #" + (i+1) + "):",
+      opts: ["căn(13)", "5", "căn(37)", "13"], a: 0
+    })),
+    tf: [
+      { title: "Câu 1. Cho tam giác ABC có a = 7, b = 8, c = 5:", subs: [
+        { text: "a) cos A = (b^2 + c^2 - a^2)/(2bc) = 1/2.", ans: true },
+        { text: "b) Góc A = 60 độ.", ans: true },
+        { text: "c) Bán kính đường tròn ngoại tiếp R = 7/căn(3).", ans: true },
+        { text: "d) Tam giác ABC là tam giác tù.", ans: false }
+      ]},
+      { title: "Câu 2. Trong tam giác ABC bất kì:", subs: [
+        { text: "a) a = 2R.sin A.", ans: true },
+        { text: "b) Nếu a^2 > b^2 + c^2 thì góc A là góc tù.", ans: true },
+        { text: "c) sin A = sin(B + C).", ans: true },
+        { text: "d) cos A = cos(B + C).", ans: false }
+      ]}
+    ],
+    essay: [
+      "Bài 1: Cho tam giác ABC có c = 5, góc A = 45 độ, góc B = 75 độ. Tính bán kính R và cạnh a.",
+      "Bài 2: Cho tam giác ABC có a = 4, b = 5, c = 6. Tính cos A, cos B và kiểm tra xem tam giác có góc tù không.",
+      "Bài 3: Tính khoảng cách giữa hai điểm A, B ở hai bên bờ hồ dựa vào điểm C cách A 50m, cách B 80m, góc ACB = 60 độ."
+    ]
+  },
+  {
+    day: 9, chapter: "Chương III: Hệ thức lượng trong tam giác",
+    lesson: "Bài 6: Các công thức tính diện tích tam giác & Giải tam giác",
+    focus: "S = 1/2 ab.sinC = abc/(4R) = p.r = công thức Heron.",
+    mcq: Array.from({length: 16}, (_, i) => ({
+      q: "Câu " + (i+1) + " (Diện tích tam giác): Tam giác có 3 cạnh 3, 4, 5 có diện tích S và bán kính r bằng (câu #" + (i+1) + "):",
+      opts: ["S = 6, r = 1", "S = 12, r = 2", "S = 6, r = 2", "S = 10, r = 1"], a: 0
+    })),
+    tf: [
+      { title: "Câu 1. Cho tam giác ABC có a = 13, b = 14, c = 15:", subs: [
+        { text: "a) Nửa chu vi p = 21.", ans: true },
+        { text: "b) Diện tích tam giác S = 84.", ans: true },
+        { text: "c) Bán kính đường tròn nội tiếp r = 4.", ans: true },
+        { text: "d) Chiều cao hạ từ A là ha = 12.", ans: false }
+      ]},
+      { title: "Câu 2. Cho tam giác ABC có b = 6, c = 8, góc A = 30 độ:", subs: [
+        { text: "a) Diện tích S = 12.", ans: true },
+        { text: "b) Chiều cao hb = 4.", ans: true },
+        { text: "c) Cạnh a = căn(100 - 48.căn(3)).", ans: true },
+        { text: "d) Góc A là góc lớn nhất.", ans: false }
+      ]}
+    ],
+    essay: [
+      "Bài 1: Tính diện tích tam giác ABC biết a = 5, b = 6, c = 7. Suy ra bán kính r và R.",
+      "Bài 2: Cho tam giác ABC có S = 24, b = 8, c = 12. Tính góc A.",
+      "Bài 3: Giải tam giác ABC biết a = 10, góc B = 40 độ, góc C = 65 độ (làm tròn 1 chữ số thập phân)."
+    ]
+  },
+  {
+    day: 10, chapter: "Chương IV: Vectơ",
+    lesson: "Bài 7 & 8: Các khái niệm mở đầu, Tổng và Hiệu của hai vectơ",
+    focus: "Vectơ cùng phương, cùng hướng, bằng nhau; quy tắc 3 điểm, hình bình hành, quy tắc hiệu.",
+    mcq: Array.from({length: 16}, (_, i) => ({
+      q: "Câu " + (i+1) + " (Tổng hiệu vectơ): Với 3 điểm A, B, C bất kì, tổng vectơ AB + BC bằng (câu #" + (i+1) + "):",
+      opts: ["CA", "AC", "BA", "CB"], a: 1
+    })),
+    tf: [
+      { title: "Câu 1. Cho hình bình hành ABCD tâm O:", subs: [
+        { text: "a) Vectơ AB = vectơ DC.", ans: true },
+        { text: "b) Vectơ AB + vectơ AD = vectơ AC.", ans: true },
+        { text: "c) Vectơ OA + vectơ OC = vectơ 0.", ans: true },
+        { text: "d) Vectơ AB - vectơ AD = vectơ BD.", ans: false }
+      ]},
+      { title: "Câu 2. Cho đoạn thẳng AB có trung điểm I:", subs: [
+        { text: "a) Vectơ IA + vectơ IB = vectơ 0.", ans: true },
+        { text: "b) Với M bất kì, vectơ MA + vectơ MB = 2 vectơ MI.", ans: true },
+        { text: "c) Vectơ AI = vectơ BI.", ans: false },
+        { text: "d) |vectơ AB| = 2 |vectơ AI|.", ans: true }
+      ]}
+    ],
+    essay: [
+      "Bài 1: Cho 4 điểm A, B, C, D bất kì. Chứng minh rằng: vectơ AB + vectơ CD = vectơ AD + vectơ CB.",
+      "Bài 2: Cho tam giác đều ABC cạnh a. Tính độ dài của vectơ tổng (vectơ AB + vectơ AC).",
+      "Bài 3: Cho hình vuông ABCD cạnh a. Tính |vectơ AB - vectơ AD|."
+    ]
+  },
+  {
+    day: 11, chapter: "Chương IV: Vectơ",
+    lesson: "Bài 9 & 10: Tích của một vectơ với một số & Vectơ trong mặt phẳng tọa độ",
+    focus: "Điều kiện cùng phương; hệ thức trung điểm, trọng tâm G; tọa độ điểm và tọa độ vectơ.",
+    mcq: Array.from({length: 16}, (_, i) => ({
+      q: "Câu " + (i+1) + " (Tọa độ vectơ): Cho A(1; 2) và B(4; -2). Tọa độ vectơ AB là (câu #" + (i+1) + "):",
+      opts: ["(3; -4)", "(-3; 4)", "(5; 0)", "(3; 0)"], a: 0
+    })),
+    tf: [
+      { title: "Câu 1. Trong mặt phẳng Oxy cho A(1; 3), B(5; -1), C(0; 4):", subs: [
+        { text: "a) Vectơ AB = (4; -4).", ans: true },
+        { text: "b) Trung điểm I của AB có tọa độ (3; 1).", ans: true },
+        { text: "c) Trọng tâm G của tam giác ABC có tọa độ (2; 2).", ans: true },
+        { text: "d) Độ dài đoạn AB bằng 4.", ans: false }
+      ]},
+      { title: "Câu 2. Cho hai vectơ u = (2; -3) và v = (-4; 6):", subs: [
+        { text: "a) Vectơ v = -2 vectơ u.", ans: true },
+        { text: "b) Hai vectơ u và v cùng hướng.", ans: false },
+        { text: "c) Vectơ u + v = (-2; 3).", ans: true },
+        { text: "d) |vectơ u| = căn(13).", ans: true }
+      ]}
+    ],
+    essay: [
+      "Bài 1: Cho tam giác ABC có trọng tâm G. Chứng minh rằng với điểm M bất kì: vectơ MA + vectơ MB + vectơ MC = 3 vectơ MG.",
+      "Bài 2: Trong hệ trục Oxy cho A(2; -1), B(4; 3), C(-1; 2). Tìm tọa độ điểm D sao cho ABCD là hình bình hành.",
+      "Bài 3: Tìm m để hai vectơ a = (m; 2) và b = (3; m - 1) cùng phương."
+    ]
+  },
+  {
+    day: 12, chapter: "Chương IV: Vectơ",
+    lesson: "Bài 11: Tích vô hướng của hai vectơ & Tổng ôn 4 Chương",
+    focus: "a.b = |a|.|b|.cos(a,b) = x1.x2 + y1.y2; điều kiện vuông góc a vuông góc b <=> a.b = 0.",
+    mcq: Array.from({length: 16}, (_, i) => ({
+      q: "Câu " + (i+1) + " (Tích vô hướng): Cho u = (2; 3) và v = (3; -2). Tích vô hướng u.v bằng (câu #" + (i+1) + "):",
+      opts: ["0", "12", "-12", "6"], a: 0
+    })),
+    tf: [
+      { title: "Câu 1. Cho hai vectơ a = (1; 2) và b = (2; -1):", subs: [
+        { text: "a) a . b = 0.", ans: true },
+        { text: "b) Hai vectơ a và b vuông góc với nhau.", ans: true },
+        { text: "c) |a| = |b| = căn(5).", ans: true },
+        { text: "d) (a + b)^2 = 20.", ans: false }
+      ]},
+      { title: "Câu 2. Cho tam giác ABC vuông tại A, AB = 3, AC = 4:", subs: [
+        { text: "a) Vectơ AB . vectơ AC = 0.", ans: true },
+        { text: "b) Vectơ BA . vectơ BC = 9.", ans: true },
+        { text: "c) BC = 5.", ans: true },
+        { text: "d) cos B = 4/5.", ans: false }
+      ]}
+    ],
+    essay: [
+      "Bài 1: Cho A(1; 1), B(4; 1), C(1; 5). Chứng minh tam giác ABC vuông tại A và tính diện tích tam giác ABC.",
+      "Bài 2: Tìm giá trị của m để hai vectơ u = (m + 1; 2) và v = (3; -6) vuông góc với nhau.",
+      "Bài 3: Cho hình vuông ABCD cạnh a. Tính tích vô hướng vectơ AC . (vectơ AB + vectơ AD)."
+    ]
+  }
+];
+
+const ENGLISH_12_DAYS = Array.from({length: 12}, (_, d) => {
+  const grammars = [
+    { title: "Thì Hiện tại đơn vs Hiện tại tiếp diễn (Present Simple vs Continuous)", rule: "HTĐ diễn tả thói quen, sự thật hiển nhiên (S + V(s/es)). HTTD diễn tả hành động đang xảy ra lúc nói (S + am/is/are + V-ing).", ex: "She usually studies at night, but tonight she is watching a movie." },
+    { title: "Thì Tương lai đơn (Will) vs Tương lai gần (Be going to)", rule: "Will dùng cho quyết định tức thì, dự đoán không căn cứ. Be going to dùng cho kế hoạch đã dự định trước.", ex: "I am going to finish 4 Math chapters in 12 days." },
+    { title: "Câu bị động cơ bản (Passive Voice)", rule: "Cấu trúc: S + be + V3/ed (+ by O). Chia động từ 'be' theo thì của câu chủ động.", ex: "The homework is completed by students every evening." },
+    { title: "Câu ghép với liên từ FANBOYS", rule: "For, And, Nor, But, Or, Yet, So nối hai mệnh đề độc lập (thường có dấu phẩy trước liên từ).", ex: "He studied hard, so he passed the exam easily." },
+    { title: "Động từ nguyên mẫu có 'to' (To-infinitive) và Danh động từ (V-ing)", rule: "Sau want, decide, hope, plan + to V. Sau enjoy, avoid, mind, finish + V-ing.", ex: "I enjoy solving Math problems and plan to study Physics next." },
+    { title: "Thì Quá khứ đơn vs Quá khứ tiếp diễn", rule: "Hành động đang diễn ra (QKTD: was/were + V-ing) thì hành động khác xen vào (QKĐ: V2/ed).", ex: "While I was reviewing vocabulary, my friend called me." },
+    { title: "Thì Hiện tại hoàn thành (Present Perfect)", rule: "S + have/has + V3/ed. Diễn tả hành động bắt đầu ở quá khứ kéo dài đến hiện tại (for, since, already, yet).", ex: "I have learned 140 English words since last week." },
+    { title: "Mệnh đề quan hệ xác định (Who, Which, That, Whose)", rule: "Who thay cho người, Which thay cho vật, That thay cho cả người và vật trong MĐQH xác định.", ex: "The textbook which I use is Ket Noi Tri Thuc." },
+    { title: "So sánh hơn và So sánh nhất của tính từ", rule: "Tính từ ngắn: adj-er / the adj-est. Tính từ dài: more adj / the most adj.", ex: "This chapter is more challenging than the previous one." },
+    { title: "Câu điều kiện loại 1 (First Conditional)", rule: "If + S + V(hiện tại đơn), S + will/can + V(nguyên mẫu). Diễn tả điều có thể xảy ra ở hiện tại/tương lai.", ex: "If you drink 8 glasses of water daily, you will feel more energetic." },
+    { title: "Câu điều kiện loại 2 (Second Conditional)", rule: "If + S + V2/ed (to be: were), S + would/could + V(nguyên mẫu). Giả định trái với hiện tại.", ex: "If I had more free time, I would read more science books." },
+    { title: "Động từ khuyết thiếu (Modal Verbs: should, must, have to, ought to)", rule: "Must: bắt buộc chủ quan; Have to: bắt buộc khách quan; Should/Ought to: lời khuyên.", ex: "You should review all formulas before taking the 30-minute test." }
+  ];
+
+  const baseWords = [
+    ["achieve", "/əˈtʃiːv/", "đạt được, giành được"], ["concentrate", "/ˈkɒnsntreɪt/", "tập trung"],
+    ["equation", "/ɪˈkweɪʒn/", "phương trình"], ["proposition", "/ˌprɒpəˈzɪʃn/", "mệnh đề"],
+    ["subset", "/ˈsʌbset/", "tập hợp con"], ["intersection", "/ˌɪntəˈsekʃn/", "phép giao / giao điểm"],
+    ["inequality", "/ˌɪnɪˈkwɒləti/", "bất đẳng thức / bất phương trình"], ["coordinate", "/kəʊˈɔːdɪnət/", "tọa độ"],
+    ["velocity", "/vəˈlɒsəti/", "vận tốc"], ["acceleration", "/əkˌseləˈreɪʃn/", "gia tốc"],
+    ["molecule", "/ˈmɒlɪkjuːl/", "phân tử"], ["reaction", "/riˈækʃn/", "phản ứng"],
+    ["hydrate", "/ˈhaɪdreɪt/", "cung cấp nước"], ["consistent", "/kənˈsɪstənt/", "kiên trì, nhất quán"],
+    ["evaluate", "/ɪˈvæljueɪt/", "đánh giá, tính giá trị"], ["determine", "/dɪˈtɜːmɪn/", "xác định"],
+    ["hypothesis", "/haɪˈpɒθəsɪs/", "giả thuyết"], ["demonstrate", "/ˈdemənstreɪt/", "chứng minh"],
+    ["efficient", "/ɪˈfɪʃnt/", "hiệu quả"], ["accomplish", "/əˈkɒmplɪʃ/", "hoàn thành xuất sắc"]
+  ];
+
+  return {
+    grammar: grammars[d],
+    words: baseWords.map((w, idx) => ({
+      id: idx + 1,
+      word: d === 0 ? w[0] : w[0] + " (Ngày " + (d+1) + ")",
+      ipa: w[1],
+      meaning: w[2]
+    }))
+  };
+});
+
+const STORAGE_KEY = "study_habit_12days_gh_v2";
+const defaultState = { currentDay: 1, days: {} };
+
+function getDayData(day) {
+  if (!state.days[day]) {
+    state.days[day] = {
+      water: 0, mathDone: false, examOpened: false, examScore: null,
+      physDone: false, chemDone: false, grammarDone: false, vocabChecked: []
+    };
+  }
+  return state.days[day];
+}
+
+let state = defaultState;
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) state = JSON.parse(saved);
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  renderAll();
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+}
+
+function selectDay(day) {
+  stopAllTimers();
+  state.currentDay = day;
+  timers.math.left = 40 * 60;
+  timers.exam.left = 30 * 60;
+  timers.phys.left = 30 * 60;
+  timers.chem.left = 30 * 60;
+  saveState();
+  showToast("Đã chuyển sang Ngày " + day + "/12");
+}
+
+function toggleWater(idx) {
+  const d = getDayData(state.currentDay);
+  d.water = (d.water === idx + 1) ? idx : idx + 1;
+  saveState();
+  if (d.water === 8) showToast("Hoàn thành 8 ly nước hôm nay!");
+}
+
+const timers = {
+  math: { total: 40 * 60, left: 40 * 60, id: null, clockEl: "mathClock", btnEl: "mathStartBtn" },
+  exam: { total: 30 * 60, left: 30 * 60, id: null, clockEl: "examClock", btnEl: null },
+  phys: { total: 30 * 60, left: 30 * 60, id: null, clockEl: "physClock", btnEl: "physStartBtn" },
+  chem: { total: 30 * 60, left: 30 * 60, id: null, clockEl: "chemClock", btnEl: "chemStartBtn" }
+};
+
+function fmtTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return m + ":" + s;
+}
+
+function toggleTimer(key) {
+  const t = timers[key];
+  if (t.id) {
+    clearInterval(t.id);
+    t.id = null;
+    if (t.btnEl) document.getElementById(t.btnEl).textContent = "Tiếp tục";
+  } else {
+    if (t.btnEl) document.getElementById(t.btnEl).textContent = "Tạm dừng";
+    t.id = setInterval(() => {
+      if (t.left > 0) {
+        t.left--;
+        document.getElementById(t.clockEl).textContent = fmtTime(t.left);
+      } else {
+        clearInterval(t.id);
+        t.id = null;
+        onTimerComplete(key);
+      }
+    }, 1000);
+  }
+}
+
+function resetTimer(key) {
+  const t = timers[key];
+  clearInterval(t.id);
+  t.id = null;
+  t.left = t.total;
+  document.getElementById(t.clockEl).textContent = fmtTime(t.left);
+  if (t.btnEl) document.getElementById(t.btnEl).textContent = key === "math" ? "Bắt đầu 40p" : "Bắt đầu";
+}
+
+function stopAllTimers() {
+  Object.keys(timers).forEach(k => {
+    clearInterval(timers[k].id);
+    timers[k].id = null;
+  });
+}
+
+function onTimerComplete(key) {
+  const d = getDayData(state.currentDay);
+  if (key === "math") {
+    d.mathDone = true;
+    d.examOpened = true;
+    saveState();
+    startExamTimer();
+    showToast("Đã xong 40 phút Toán! Đề luyện tập 30 phút đã mở.");
+  } else if (key === "exam") {
+    submitMathExam();
+    showToast("Hết 30 phút làm bài! Đã tự động nộp bài.");
+  } else if (key === "phys") {
+    d.physDone = true;
+    saveState();
+    showToast("Hoàn thành 30 phút Vật Lý!");
+  } else if (key === "chem") {
+    d.chemDone = true;
+    saveState();
+    showToast("Hoàn thành 30 phút Hóa Học!");
+  }
+}
+
+function finishMathEarly() {
+  const d = getDayData(state.currentDay);
+  d.mathDone = true;
+  d.examOpened = true;
+  resetTimer("math");
+  saveState();
+  startExamTimer();
+  showToast("Đã mở Đề luyện tập 30 phút!");
+}
+
+function startExamTimer() {
+  resetTimer("exam");
+  toggleTimer("exam");
+}
+
+function markSubjectDone(sub) {
+  const d = getDayData(state.currentDay);
+  if (sub === "phys") { d.physDone = true; resetTimer("phys"); }
+  if (sub === "chem") { d.chemDone = true; resetTimer("chem"); }
+  saveState();
+  showToast("Đã đánh dấu hoàn thành 30 phút!");
+}
+
+function submitMathExam() {
+  clearInterval(timers.exam.id);
+  timers.exam.id = null;
+  const lesson = MATH_12_DAYS[state.currentDay - 1];
+  let mcqRight = 0;
+  lesson.mcq.forEach((item, idx) => {
+    const chosen = document.querySelector('input[name="mcq_' + idx + '"]:checked');
+    if (chosen && parseInt(chosen.value, 10) === item.a) mcqRight++;
+  });
+
+  let tfRight = 0;
+  lesson.tf.forEach((q, qIdx) => {
+    q.subs.forEach((s, sIdx) => {
+      const chosen = document.querySelector('input[name="tf_' + qIdx + '_' + sIdx + '"]:checked');
+      if (chosen && (chosen.value === "true") === s.ans) tfRight++;
+    });
+  });
+
+  let essayFilled = 0;
+  lesson.essay.forEach((_, eIdx) => {
+    const val = document.getElementById("essay_" + eIdx).value.trim();
+    if (val.length > 0) essayFilled++;
+  });
+
+  const d = getDayData(state.currentDay);
+  d.examScore = { mcqRight, tfRight, essayFilled };
+  saveState();
+
+  const banner = document.getElementById("examResultBanner");
+  banner.style.display = "block";
+  banner.innerHTML = "<strong>Kết quả Ngày " + state.currentDay + ":</strong> Trắc nghiệm đúng <b>" + mcqRight + "/16</b> câu • Đúng/Sai đúng <b>" + tfRight + "/8</b> ý • Tự luận đã làm <b>" + essayFilled + "/3</b> bài.";
+}
+
+function toggleGrammarDone() {
+  const d = getDayData(state.currentDay);
+  d.grammarDone = !d.grammarDone;
+  saveState();
+}
+
+function toggleVocab(wordId) {
+  const d = getDayData(state.currentDay);
+  const idx = d.vocabChecked.indexOf(wordId);
+  if (idx >= 0) d.vocabChecked.splice(idx, 1);
+  else d.vocabChecked.push(wordId);
+  saveState();
+}
+
+function renderAll() {
+  const day = state.currentDay;
+  const d = getDayData(day);
+  const lesson = MATH_12_DAYS[day - 1];
+  const eng = ENGLISH_12_DAYS[day - 1];
+
+  document.getElementById("headerDate").textContent =
+    new Date().toLocaleDateString("vi-VN") + " • Đang học: Ngày " + day + "/12 (" + lesson.chapter + ")";
+
+  document.getElementById("ovDay").textContent = "Ngày " + day + "/12";
+  document.getElementById("ovDayTitle").textContent = day;
+  document.getElementById("ovChapter").textContent = lesson.lesson;
+  document.getElementById("ovWater").textContent = d.water + "/8 ly";
+
+  const minsDone = (d.mathDone ? 40 : 0) + (d.physDone ? 30 : 0) + (d.chemDone ? 30 : 0);
+  document.getElementById("ovStudy").textContent = minsDone + "/100 phút";
+  document.getElementById("ovEng").textContent = d.vocabChecked.length + "/20 từ";
+  document.getElementById("ovGram").textContent = "Ngữ pháp: " + (d.grammarDone ? "Đã xong" : "Chưa xong");
+
+  const tasksStatus = [
+    { label: "Uống đủ 8 ly nước/ngày", ok: d.water >= 8, detail: d.water + "/8 ly" },
+    { label: "Toán 10 KNTT (" + lesson.lesson + ") - 40 phút", ok: d.mathDone, detail: d.mathDone ? "Đã học 40p" : "Chưa xong" },
+    { label: "Đề Toán 3 phần (16 TN + 2 Đ/S + 3 TL) - 30 phút", ok: d.examScore !== null, detail: d.examScore ? ("TN " + d.examScore.mcqRight + "/16, Đ/S " + d.examScore.tfRight + "/8") : "Chưa nộp" },
+    { label: "Học Vật Lý 30 phút bấm giờ", ok: d.physDone, detail: d.physDone ? "Hoàn thành" : "Chưa xong" },
+    { label: "Học Hóa Học 30 phút bấm giờ", ok: d.chemDone, detail: d.chemDone ? "Hoàn thành" : "Chưa xong" },
+    { label: "Tiếng Anh: 20 từ vựng + 1 ngữ pháp", ok: d.vocabChecked.length === 20 && d.grammarDone, detail: d.vocabChecked.length + "/20 từ, NP " + (d.grammarDone ? "OK" : "Chưa") }
+  ];
+  const okCount = tasksStatus.filter(x => x.ok).length;
+  const pct = Math.round((okCount / tasksStatus.length) * 100);
+  document.getElementById("ovPercentBadge").textContent = pct + "% (" + okCount + "/" + tasksStatus.length + ")";
+  document.getElementById("ovProgressFill").style.width = pct + "%";
+
+  document.getElementById("ovChecklist").innerHTML = tasksStatus.map(item =>
+    '<div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px;">' +
+      '<span>' + (item.ok ? "[Xong] " : "[Chờ] ") + item.label + '</span>' +
+      '<span class="badge ' + (item.ok ? "ok" : "warn") + '">' + item.detail + '</span>' +
+    '</div>'
+  ).join("");
+
+  document.getElementById("waterBadge").textContent = d.water + " / 8 ly";
+  document.getElementById("waterGrid").innerHTML = Array.from({length: 8}, (_, i) =>
+    '<div class="cup ' + (i < d.water ? "filled" : "") + '" onclick="toggleWater(' + i + ')">' +
+      '<div style="font-size:1.1rem; font-weight:700;">' + (i < d.water ? "ĐÃ UỐNG" : "CHƯA") + '</div>' +
+      '<div style="font-size:0.82rem; margin-top:4px;">Ly ' + (i + 1) + '</div>' +
+    '</div>'
+  ).join("");
+
+  document.getElementById("mathDayBadge").textContent = "Ngày " + day + " / 12";
+  document.getElementById("dayPills").innerHTML = MATH_12_DAYS.map(item => {
+    const dayObj = getDayData(item.day);
+    const cls = ["day-pill", item.day === day ? "active" : "", dayObj.mathDone ? "completed" : ""].join(" ");
+    return '<div class="' + cls + '" onclick="selectDay(' + item.day + ')">Ngày ' + item.day + '</div>';
+  }).join("");
+
+  document.getElementById("lessonChapterLabel").textContent = lesson.chapter.toUpperCase();
+  document.getElementById("lessonTitleLabel").textContent = lesson.lesson;
+  document.getElementById("lessonFocusLabel").textContent = "Trọng tâm: " + lesson.focus;
+
+  document.getElementById("mathClock").textContent = fmtTime(timers.math.left);
+  document.getElementById("examClock").textContent = fmtTime(timers.exam.left);
+  document.getElementById("physClock").textContent = fmtTime(timers.phys.left);
+  document.getElementById("chemClock").textContent = fmtTime(timers.chem.left);
+
+  const examBox = document.getElementById("mathExamBox");
+  if (d.examOpened) {
+    examBox.classList.add("show");
+    if (!examBox.dataset.renderedDay || examBox.dataset.renderedDay != day) {
+      examBox.dataset.renderedDay = day;
+      document.getElementById("examResultBanner").style.display = "none";
+
+      document.getElementById("part1Container").innerHTML = lesson.mcq.map((q, idx) =>
+        '<div class="q-item">' +
+          '<div class="q-title">Câu ' + (idx + 1) + '. ' + q.q + '</div>' +
+          '<div class="opts">' +
+            q.opts.map((opt, oIdx) =>
+              '<label class="opt-label">' +
+                '<input type="radio" name="mcq_' + idx + '" value="' + oIdx + '">' +
+                '<span><b>' + ["A","B","C","D"][oIdx] + '.</b> ' + opt + '</span>' +
+              '</label>'
+            ).join("") +
+          '</div>' +
+        '</div>'
+      ).join("");
+
+      document.getElementById("part2Container").innerHTML = lesson.tf.map((q, qIdx) =>
+        '<div class="q-item">' +
+          '<div class="q-title">' + q.title + '</div>' +
+          q.subs.map((s, sIdx) =>
+            '<div class="tf-row">' +
+              '<span>' + s.text + '</span>' +
+              '<div style="display:flex; gap:10px; white-space:nowrap;">' +
+                '<label><input type="radio" name="tf_' + qIdx + '_' + sIdx + '" value="true"> Đúng</label>' +
+                '<label><input type="radio" name="tf_' + qIdx + '_' + sIdx + '" value="false"> Sai</label>' +
+              '</div>' +
+            '</div>'
+          ).join("") +
+        '</div>'
+      ).join("");
+
+      document.getElementById("part3Container").innerHTML = lesson.essay.map((txt, eIdx) =>
+        '<div class="q-item">' +
+          '<div class="q-title">' + txt + '</div>' +
+          '<textarea id="essay_' + eIdx + '" placeholder="Nhập lời giải tóm tắt hoặc đáp số của bạn..."></textarea>' +
+        '</div>'
+      ).join("");
+    }
+  } else {
+    examBox.classList.remove("show");
+  }
+
+  const physBadge = document.getElementById("physBadge");
+  physBadge.textContent = d.physDone ? "Đã xong 30p" : "Chưa hoàn thành";
+  physBadge.className = "badge " + (d.physDone ? "ok" : "warn");
+
+  const chemBadge = document.getElementById("chemBadge");
+  chemBadge.textContent = d.chemDone ? "Đã xong 30p" : "Chưa hoàn thành";
+  chemBadge.className = "badge " + (d.chemDone ? "ok" : "warn");
+
+  document.getElementById("grammarBox").innerHTML =
+    '<div style="font-weight:700; font-size:1rem; color:#67e8f9; margin-bottom:6px;">' + eng.grammar.title + '</div>' +
+    '<div style="font-size:0.88rem; margin-bottom:6px;"><b>Cấu trúc &amp; Cách dùng:</b> ' + eng.grammar.rule + '</div>' +
+    '<div style="font-size:0.85rem; color:#cbd5e1;"><b>Ví dụ:</b> <i>' + eng.grammar.ex + '</i></div>';
+  const gBtn = document.getElementById("grammarDoneBtn");
+  gBtn.textContent = d.grammarDone ? "Đã học ngữ pháp" : "Đánh dấu đã học";
+
+  document.getElementById("vocabCountBadge").textContent = d.vocabChecked.length + " / 20 từ";
+  document.getElementById("vocabList").innerHTML = eng.words.map(w => {
+    const checked = d.vocabChecked.includes(w.id);
+    return '<div class="vocab-item ' + (checked ? "done" : "") + '">' +
+      '<div>' +
+        '<strong>' + w.id + '. ' + w.word + '</strong> <span style="color:var(--accent); font-size:0.84rem;">' + w.ipa + '</span>' +
+        '<div style="font-size:0.84rem; color:var(--muted);">' + w.meaning + '</div>' +
+      '</div>' +
+      '<input type="checkbox" ' + (checked ? "checked" : "") + ' onchange="toggleVocab(' + w.id + ')" style="width:18px; height:18px; cursor:pointer;">' +
+    '</div>';
+  }).join("");
+}
+
+function resetToday() {
+  if (confirm("Đặt lại tiến độ của Ngày " + state.currentDay + "?")) {
+    stopAllTimers();
+    delete state.days[state.currentDay];
+    timers.math.left = 40 * 60;
+    timers.exam.left = 30 * 60;
+    timers.phys.left = 30 * 60;
+    timers.chem.left = 30 * 60;
+    saveState();
+  }
+}
+
+function resetAll() {
+  if (confirm("Đặt lại toàn bộ dữ liệu 12 ngày về ban đầu?")) {
+    stopAllTimers();
+    state = { currentDay: 1, days: {} };
+    saveState();
+  }
+}
+
+renderAll();
+</script>
+</body>
+</html>
